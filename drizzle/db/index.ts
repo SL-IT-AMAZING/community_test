@@ -1,9 +1,17 @@
-import "dotenv/config"
-
+import { config } from "dotenv"
 import { drizzle } from "drizzle-orm/node-postgres"
+import { Pool } from "pg"
 
 import * as schema from "./schema"
 
-export const db = drizzle(process.env.DATABASE_URL!, {
+config({ override: true })
+
+console.log("DATABASE_URL:", process.env.DATABASE_URL)
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL!,
+})
+
+export const db = drizzle(pool, {
   schema,
 })

@@ -51,40 +51,6 @@ export function SignInForm() {
     }
   }
 
-  // ============================================
-  // 🚧 DEV ONLY - Remove before production! 🚧
-  // ============================================
-  // 개발용 빠른 로그인
-  // 프로덕션 배포 시 아래 함수와 버튼(LINE 133-161)을 삭제하세요
-  const handleDevLogin = async (email: string) => {
-    try {
-      setLoadingButtons((prevState) => ({ ...prevState, email: true }))
-      toast.info("Dev login in progress...")
-
-      const response = await fetch("/api/dev-login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to login")
-      }
-
-      toast.success("Dev login successful!")
-      window.location.href = data.redirectTo || "/"
-    } catch (error) {
-      console.error("Dev login error:", error)
-      toast.error(error instanceof Error ? error.message : "Dev login failed")
-    } finally {
-      setLoadingButtons((prevState) => ({ ...prevState, email: false }))
-    }
-  }
-
   const handleLoginEmail = async (data: SignInFormData) => {
     if (!turnstileToken) {
       setGeneralError("Please complete the security verification")
@@ -144,38 +110,6 @@ export function SignInForm() {
         </CardHeader>
         <CardContent className="px-4 pb-6 sm:px-6">
           <form onSubmit={handleSubmit(handleLoginEmail)} className="flex flex-col gap-4">
-            {/* 개발 환경에서만 표시되는 빠른 로그인 버튼 */}
-            {process.env.NODE_ENV === "development" && (
-              <div className="space-y-2">
-                <p className="text-muted-foreground text-center text-xs">Dev Mode - Quick Login</p>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    className="w-full cursor-pointer text-xs"
-                    variant="secondary"
-                    type="button"
-                    onClick={() => handleDevLogin("dev@test.com")}
-                    disabled={loadingButtons.email}
-                  >
-                    Admin
-                  </Button>
-                  <Button
-                    className="w-full cursor-pointer text-xs"
-                    variant="secondary"
-                    type="button"
-                    onClick={() => handleDevLogin("designer@test.com")}
-                    disabled={loadingButtons.email}
-                  >
-                    Designer
-                  </Button>
-                </div>
-                <div className="border-border relative text-center text-xs after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-                  <span className="bg-background text-muted-foreground relative z-10 px-2">
-                    Or use social login
-                  </span>
-                </div>
-              </div>
-            )}
-
             <Button
               className="w-full cursor-pointer"
               variant="outline"

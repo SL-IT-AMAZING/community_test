@@ -1,6 +1,7 @@
+import { config } from "dotenv"
 import { defineConfig } from "drizzle-kit"
 
-import "dotenv/config"
+config({ override: true })
 
 export default defineConfig({
   out: "./drizzle/migrations",
